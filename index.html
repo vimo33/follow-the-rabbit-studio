@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  ============================================================================
+  Follow the Rabbit Studio — workshop landing page
+  ============================================================================
+  EDIT GUIDE: search this file for the marker  [EDIT]  to find everything
+  you should customise before sharing widely:
+    • Coach names, roles, bios, photos and credential chips
+    • Contact email address
+    • Optional: any specific claims you want to add or soften
+  Everything is in this single file — no build step, no dependencies.
+  ============================================================================
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Follow the Rabbit Studio — Hands-on AI workshops for Swiss teams</title>
+  <meta name="description" content="Follow the Rabbit Studio runs hands-on AI experimentation workshops for Swiss teams and individuals. Start from your real work, leave with a working tool, a prototype, or a clear next step. Privacy-first, DE/FR/IT/EN." />
+  <meta name="theme-color" content="#0f1115" />
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Follow the Rabbit Studio — Hands-on AI workshops" />
+  <meta property="og:description" content="Turn AI curiosity into a working experiment. Hands-on AI workshops for Swiss teams and individuals." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicon: tiny inline rabbit -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%87%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --ink: #14161c;
+      --ink-soft: #41454f;
+      --ink-faint: #6b7180;
+      --paper: #fbfaf7;
+      --paper-2: #f3f1ea;
+      --card: #ffffff;
+      --line: #e7e3d8;
+      --dark: #0f1115;
+      --dark-2: #171a21;
+      --accent: #5b5bd6;       /* indigo "rabbit hole" */
+      --accent-deep: #4444c4;
+      --amber: #e8853a;        /* warm highlight */
+      --amber-soft: #f6e4cf;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(20,22,28,.04), 0 12px 30px -12px rgba(20,22,28,.18);
+      --shadow-lg: 0 30px 60px -25px rgba(20,22,28,.35);
+      --maxw: 1140px;
+      --ease: cubic-bezier(.16,.84,.44,1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; margin: 0; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Skip link & focus ---------- */
+    .skip {
+      position: absolute; left: -999px; top: 0; z-index: 200;
+      background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 0 0 12px 0;
+    }
+    .skip:focus { left: 0; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: .55em;
+      font-weight: 600; font-size: 16px;
+      padding: 14px 24px; border-radius: 999px;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .2s, color .2s, border-color .2s;
+      min-height: 48px; white-space: nowrap;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { transform: translateY(-2px); background: var(--accent-deep); box-shadow: 0 18px 36px -16px rgba(91,91,214,.7); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .btn-ghost-light { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.22); }
+    .btn-ghost-light:hover { background: rgba(255,255,255,.14); transform: translateY(-2px); }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(251,250,247,.82);
+      backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, box-shadow .3s, background .3s;
+    }
+    header.scrolled { border-color: var(--line); box-shadow: 0 6px 20px -16px rgba(0,0,0,.4); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+    .brand .logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(150deg, var(--accent), #7a5bd6 60%, var(--amber));
+      display: grid; place-items: center; color: #fff; flex: none;
+      box-shadow: 0 6px 16px -8px rgba(91,91,214,.8);
+    }
+    .brand .logo svg { width: 22px; height: 22px; }
+    .brand small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a.link { font-size: 15px; font-weight: 500; color: var(--ink-soft); transition: color .2s; }
+    .nav-links a.link:hover { color: var(--ink); }
+    .nav-cta { display: flex; align-items: center; gap: 14px; }
+    .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; width: 46px; height: 46px; cursor: pointer; align-items: center; justify-content: center; }
+    .menu-btn span { display: block; width: 20px; height: 2px; background: var(--ink); position: relative; }
+    .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; width: 20px; height: 2px; background: var(--ink); transition: transform .25s; }
+    .menu-btn span::before { top: -6px; } .menu-btn span::after { top: 6px; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; padding: clamp(48px, 8vw, 96px) 0 clamp(56px, 8vw, 104px); }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        radial-gradient(60% 50% at 85% 0%, rgba(91,91,214,.10), transparent 70%),
+        radial-gradient(45% 45% at 5% 100%, rgba(232,133,58,.10), transparent 70%);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      color: var(--accent-deep); background: #fff;
+      border: 1px solid var(--line); padding: 7px 15px; border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(232,133,58,.18); }
+    .hero h1 { font-size: clamp(40px, 6.4vw, 74px); margin: 26px 0 0; max-width: 16ch; }
+    .hero h1 .grad { background: linear-gradient(120deg, var(--accent) 10%, var(--amber) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .lede { font-size: clamp(18px, 2.1vw, 21px); color: var(--ink-soft); max-width: 56ch; margin: 26px 0 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 40px; }
+    .trust span {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 500; color: var(--ink-soft);
+      background: #fff; border: 1px solid var(--line); padding: 9px 15px; border-radius: 999px;
+    }
+    .trust span svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+
+    /* ---------- Section scaffolding ---------- */
+    section { padding: clamp(64px, 9vw, 112px) 0; }
+    .sec-head { max-width: 60ch; }
+    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+    .sec-head h2 { font-size: clamp(30px, 4.4vw, 48px); margin: 16px 0 0; }
+    .sec-head p { color: var(--ink-soft); font-size: 18px; margin-top: 18px; }
+    .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+    /* ---------- Pillars ---------- */
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; }
+    .pillar { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+    .pillar .ic { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: var(--paper-2); color: var(--accent); margin-bottom: 20px; }
+    .pillar .ic svg { width: 26px; height: 26px; }
+    .pillar h3 { font-size: 22px; }
+    .pillar p { color: var(--ink-soft); margin-top: 12px; font-size: 16px; }
+
+    /* ---------- Ladder / how it works ---------- */
+    .ladder-sec { background: var(--dark); color: #fff; }
+    .ladder-sec .kicker { color: var(--amber); }
+    .ladder-sec .sec-head h2 { color: #fff; }
+    .ladder-sec .sec-head p { color: rgba(255,255,255,.7); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; counter-reset: step; }
+    .step { position: relative; background: var(--dark-2); border: 1px solid rgba(255,255,255,.09); border-radius: var(--radius); padding: 34px 30px; }
+    .step .num { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: var(--amber); letter-spacing: .1em; }
+    .step h3 { color: #fff; font-size: 24px; margin: 10px 0 0; }
+    .step p { color: rgba(255,255,255,.66); margin-top: 12px; font-size: 16px; }
+    .step .arrow { position: absolute; right: -16px; top: 50%; transform: translateY(-50%); color: rgba(255,255,255,.25); z-index: 2; }
+    .step:last-child .arrow { display: none; }
+
+    /* ---------- Tiers ---------- */
+    #tiers { background: var(--paper-2); }
+    .tier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
+    .tier {
+      position: relative; background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+    }
+    .tier:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #d8d2c2; }
+    .tier.feature { border-color: var(--accent); box-shadow: 0 24px 50px -28px rgba(91,91,214,.55); }
+    .tier-flag {
+      position: absolute; top: -13px; left: 36px;
+      font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      color: #fff; background: var(--accent); padding: 6px 13px; border-radius: 999px;
+    }
+    .tier-flag.amber { background: var(--amber); }
+    .tier-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .tier h3 { font-size: 27px; }
+    .tier .tagline { color: var(--accent-deep); font-weight: 600; font-size: 15px; margin-top: 4px; }
+    .tier .ic-badge { width: 46px; height: 46px; border-radius: 12px; background: var(--paper-2); color: var(--accent); display: grid; place-items: center; flex: none; }
+    .tier .ic-badge svg { width: 24px; height: 24px; }
+    .tier .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tier .meta b {
+      font-size: 13px; font-weight: 600; color: var(--ink-soft);
+      background: var(--paper-2); border: 1px solid var(--line); padding: 6px 12px; border-radius: 8px;
+    }
+    .tier .whofor { color: var(--ink-soft); font-size: 15.5px; margin-top: 18px; }
+    .tier ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 13px; }
+    .tier ul li { position: relative; padding-left: 30px; font-size: 16px; color: var(--ink); }
+    .tier ul li svg { position: absolute; left: 0; top: 3px; width: 19px; height: 19px; color: var(--accent); }
+    .tier .foot { margin-top: auto; padding-top: 26px; }
+    .tier .foot a { font-weight: 600; color: var(--accent-deep); display: inline-flex; align-items: center; gap: 7px; transition: gap .2s; }
+    .tier .foot a:hover { gap: 12px; }
+    .price-note { text-align: center; margin-top: 38px; color: var(--ink-faint); font-size: 15px; }
+    .price-note b { color: var(--ink-soft); font-weight: 600; }
+
+    /* ---------- Differentiators ---------- */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; }
+    .feat { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+    .feat .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(150deg, rgba(91,91,214,.14), rgba(232,133,58,.14)); color: var(--accent-deep); margin-bottom: 18px; }
+    .feat .ic svg { width: 24px; height: 24px; }
+    .feat h3 { font-size: 20px; }
+    .feat p { color: var(--ink-soft); font-size: 15.5px; margin-top: 10px; }
+
+    /* ---------- Coaches ---------- */
+    #coaches { background: var(--dark); color: #fff; }
+    #coaches .kicker { color: var(--amber); }
+    #coaches .sec-head h2 { color: #fff; }
+    #coaches .sec-head p { color: rgba(255,255,255,.7); }
+    .coach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
+    .coach { background: var(--dark-2); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); padding: 34px; }
+    .coach-top { display: flex; align-items: center; gap: 20px; }
+    .avatar {
+      width: 84px; height: 84px; border-radius: 50%; flex: none;
+      display: grid; place-items: center; font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: #fff;
+      background: linear-gradient(150deg, var(--accent), var(--amber));
+      border: 3px solid rgba(255,255,255,.16);
+    }
+    .coach-top h3 { color: #fff; font-size: 26px; }
+    .coach-top .role { color: var(--amber); font-weight: 600; font-size: 15px; margin-top: 3px; }
+    .coach .bio { color: rgba(255,255,255,.74); font-size: 16px; margin-top: 22px; }
+    .coach .edit { color: rgba(255,255,255,.42); font-size: 13.5px; font-style: italic; margin-top: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .chips span { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.85); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); padding: 7px 13px; border-radius: 999px; }
+    .coach-note { text-align: center; color: rgba(255,255,255,.5); font-size: 14px; margin-top: 34px; }
+
+    /* ---------- Individuals band ---------- */
+    .indiv { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(32px, 5vw, 52px); box-shadow: var(--shadow); display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+    .indiv .txt { flex: 1 1 360px; }
+    .indiv h3 { font-size: clamp(26px, 3.2vw, 34px); }
+    .indiv p { color: var(--ink-soft); margin-top: 14px; font-size: 17px; max-width: 60ch; }
+    .indiv .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .indiv .tags span { font-size: 14px; font-weight: 500; background: var(--paper-2); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; margin-top: 48px; }
+    details.faq { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    details.faq summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary .pm { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: transform .25s, background .2s, color .2s; }
+    details.faq[open] summary .pm { transform: rotate(45deg); background: var(--accent); color: #fff; border-color: var(--accent); }
+    details.faq p { color: var(--ink-soft); font-size: 16px; padding: 0 0 16px; max-width: 60ch; }
+
+    /* ---------- CTA ---------- */
+    .cta-sec { padding-bottom: clamp(64px, 9vw, 112px); }
+    .cta {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1b1d54 0%, var(--accent) 55%, #b85fb0 120%);
+      border-radius: 28px; padding: clamp(40px, 6vw, 72px); text-align: center; color: #fff;
+      box-shadow: var(--shadow-lg);
+    }
+    .cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(40% 60% at 80% 10%, rgba(232,133,58,.5), transparent 70%); opacity: .6; }
+    .cta > * { position: relative; }
+    .cta h2 { font-size: clamp(30px, 4.6vw, 50px); color: #fff; max-width: 18ch; margin: 0 auto; }
+    .cta p { color: rgba(255,255,255,.85); font-size: 19px; margin: 20px auto 0; max-width: 54ch; }
+    .cta .hero-actions { justify-content: center; margin-top: 36px; }
+
+    /* ---------- Footer ---------- */
+    footer { background: var(--dark); color: rgba(255,255,255,.6); padding: 64px 0 40px; }
+    .foot-grid { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    footer .brand { color: #fff; }
+    footer .brand small { color: rgba(255,255,255,.5); }
+    .foot-blurb { max-width: 38ch; margin-top: 18px; font-size: 15px; }
+    .foot-links { display: flex; gap: 50px; flex-wrap: wrap; }
+    .foot-col h4 { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.45); margin: 0 0 16px; }
+    .foot-col a { display: block; font-size: 15px; color: rgba(255,255,255,.7); margin-bottom: 11px; transition: color .2s; }
+    .foot-col a:hover { color: #fff; }
+    .foot-bot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 50px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1); font-size: 14px; }
+    .foot-bot .swiss { display: inline-flex; align-items: center; gap: 8px; }
+    .foot-bot .swiss b { color: #fff; }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 940px) {
+      .pillars, .steps, .feat-grid { grid-template-columns: 1fr 1fr; }
+      .step .arrow { display: none; }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      header.open .nav-links {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+        position: absolute; top: 72px; left: 0; right: 0;
+        background: var(--paper); border-bottom: 1px solid var(--line);
+        padding: 16px 24px 24px; box-shadow: var(--shadow-lg);
+      }
+      header.open .nav-links a.link { padding: 10px 0; font-size: 17px; }
+      header.open .nav-links .nav-cta { flex-direction: column; align-items: stretch; width: 100%; margin-top: 10px; }
+      header.open .nav-links .nav-cta .btn { width: 100%; justify-content: center; }
+      .nav > .nav-cta { display: none; }
+      .tier-grid, .coach-grid, .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .pillars, .steps, .feat-grid { grid-template-columns: 1fr; }
+      .tier { padding: 28px 24px; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Follow the Rabbit Studio — home">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11c-1.5-3-1.2-6 0-7 1 .8 1.6 2.3 1.7 4"/>
+            <path d="M15 11c1.5-3 1.2-6 0-7-1 .8-1.6 2.3-1.7 4"/>
+            <path d="M7.5 12.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4c0 3-2 6-4.5 6s-4.5-3-4.5-6Z"/>
+            <circle cx="10.5" cy="13" r=".6" fill="currentColor"/><circle cx="13.5" cy="13" r=".6" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Follow the Rabbit<small>Studio · AI Lab</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="link" href="#approach">Approach</a>
+        <a class="link" href="#tiers">Ways to work with us</a>
+        <a class="link" href="#why">Why us</a>
+        <a class="link" href="#coaches">Coaches</a>
+        <div class="nav-cta">
+          <a class="btn btn-accent" href="#contact">Book a discovery</a>
+        </div>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="#tiers">See the workshops</a>
+        <a class="btn btn-accent" href="#contact">Book a discovery</a>
+      </div>
+
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow"><span class="dot"></span>AI experimentation lab · Switzerland</span>
+        <h1>Turn AI curiosity into a <span class="grad">working experiment.</span></h1>
+        <p class="lede">
+          We run hands-on AI workshops for Swiss teams and individuals. We start from your
+          real, everyday work — not the hype — and you leave with a prioritised opportunity,
+          a working micro-tool, and the confidence to keep experimenting. Safely.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Book a discovery workshop →</a>
+          <a class="btn btn-ghost" href="#approach">See how we work</a>
+        </div>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Privacy-first · FADP-aware</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>DE · FR · IT · EN</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-6 0v4"/><rect x="4" y="9" width="16" height="11" rx="2"/></svg>Hands-on, not theory</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Swiss-based studio</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPROACH / PILLARS ================= -->
+    <section id="approach">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">Why a lab, not a course</span>
+          <h2>Nobody has “cracked” AI yet — but you can still benefit enormously.</h2>
+          <p>So we don't sell certainty. We teach your people how to experiment with AI in a way that's
+             safe, useful, and grounded in the work they already do.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            <h3>Start from your work</h3>
+            <p>You talk about your tasks and the parts that hurt — not about models or prompts. Our dashboard
+               translates that into concrete AI opportunities, in your own language and role.</p>
+          </div>
+          <div class="pillar reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6h6"/><path d="M4 13.5V4a2 2 0 0 1 2-2h8l6 6v11.5"/><path d="m9 17 2 2 4-4"/></svg></div>
+            <h3>Build, don't just learn</h3>
+            <p>Every session ends with something real: a working micro-tool, a prototype, or a clear decision.
+               You leave with an artefact, not a folder of slides.</p>
+          </div>
+          <div class="pillar reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg></div>
+            <h3>Empower people, don't replace them</h3>
+            <p>Your team learns to build small tools for themselves. The value keeps compounding long after we
+               leave — and nobody feels replaced.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LADDER / HOW IT WORKS ================= -->
+    <section class="ladder-sec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">How an engagement flows</span>
+          <h2>A simple ladder — you only climb as far as it's worth.</h2>
+          <p>Most teams start small and low-risk, prove the value, then decide what's next. No big upfront bet.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <span class="num">STEP 01</span>
+            <h3>Discover</h3>
+            <p>A short, low-commitment session to map your real workflows and pain points, and find where AI
+               could safely save time or money.</p>
+            <span class="arrow" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </div>
+          <div class="step reveal">
+            <span class="num">STEP 02</span>
+            <h3>Build</h3>
+            <p>A hands-on workshop where we cover the basics without the jargon and build a real micro-tool
+               around one of your actual problems.</p>
+            <span class="arrow" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </div>
+          <div class="step reveal">
+            <span class="num">STEP 03</span>
+            <h3>Scale</h3>
+            <p>If a winning idea deserves more, we go deeper — a rapid prototype or a broader rollout — at the
+               pace and scope that fits you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TIERS ================= -->
+    <section id="tiers">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <span class="kicker">Ways to work with us</span>
+          <h2>Four ways in — pick the one that fits where you are.</h2>
+          <p>Every format is hands-on and outcome-led. No pricing on the page — every engagement starts with a
+             conversation, because the right scope depends on your goals.</p>
+        </div>
+
+        <div class="tier-grid">
+
+          <!-- Discovery -->
+          <article class="tier reveal">
+            <span class="tier-flag amber">Best place to start</span>
+            <div class="tier-top">
+              <div>
+                <h3>Discovery Workshop</h3>
+                <div class="tagline">Find the opportunity</div>
+              </div>
+              <div class="ic-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+            </div>
+            <div class="meta"><b>Half-day</b><b>On-site or remote</b><b>Low commitment</b></div>
+            <p class="whofor"><strong>For:</strong> teams who know AI matters but aren't sure where it fits.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A guided walk through your team's real, repeated work</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A prioritised map of where AI could safely save time or money</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A clear, recommended next step — with no pressure to go further</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A short written summary you can share with leadership</li>
+            </ul>
+            <div class="foot"><a href="#contact">Start with discovery <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          </article>
+
+          <!-- Implementation -->
+          <article class="tier feature reveal">
+            <span class="tier-flag">Most popular</span>
+            <div class="tier-top">
+              <div>
+                <h3>Implementation Workshop</h3>
+                <div class="tagline">Build something real</div>
+              </div>
+              <div class="ic-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/></svg></div>
+            </div>
+            <div class="meta"><b>Full day · ~8h</b><b>Discovery AM · build PM</b><b>Small focused group</b></div>
+            <p class="whofor"><strong>For:</strong> companies ready to turn one pain point into a working tool.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Plain-language AI foundations — no jargon, no fear</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A working micro-tool built around one of your actual problems</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hands-on experience your team can repeat on their own</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Clear guidance on safe AI use — what to share, what never to</li>
+            </ul>
+            <div class="foot"><a href="#contact">Plan a workshop <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          </article>
+
+          <!-- Executive Briefing -->
+          <article class="tier reveal">
+            <div class="tier-top">
+              <div>
+                <h3>Executive AI Briefing</h3>
+                <div class="tagline">Lead with clarity</div>
+              </div>
+              <div class="ic-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/></svg></div>
+            </div>
+            <div class="meta"><b>90–120 min</b><b>Leadership</b><b>Strategy-first</b></div>
+            <p class="whofor"><strong>For:</strong> founders, executives and decision-makers.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A business-first view of where AI actually creates value</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A practical framework for prioritising opportunities</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Honest guidance on risk, governance and data</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A shortlist of where your organisation should start</li>
+            </ul>
+            <div class="foot"><a href="#contact">Brief our leadership <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          </article>
+
+          <!-- Rapid Prototype War Room -->
+          <article class="tier reveal">
+            <div class="tier-top">
+              <div>
+                <h3>Rapid Prototype War Room</h3>
+                <div class="tagline">From idea to prototype</div>
+              </div>
+              <div class="ic-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
+            </div>
+            <div class="meta"><b>1–2 day intensive</b><b>One workflow</b><b>Build alongside us</b></div>
+            <p class="whofor"><strong>For:</strong> teams with one high-value workflow worth solving now.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A focused deep-dive on one high-value workflow</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A working prototype or an implementation-ready spec</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your team in the room, learning as we build</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A roadmap for taking it into day-to-day use</li>
+            </ul>
+            <div class="foot"><a href="#contact">Open a war room <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+          </article>
+
+        </div>
+        <p class="price-note"><b>No prices listed on purpose.</b> Scope, group size and goals vary too much for a sticker price — we'll give you a clear, fixed quote after a short conversation.</p>
+      </div>
+    </section>
+
+    <!-- ================= WHY US / DIFFERENTIATORS ================= -->
+    <section id="why">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">What makes our workshops different</span>
+          <h2>Most “AI training” is slides. Ours leaves something behind.</h2>
+        </div>
+        <div class="feat-grid">
+          <div class="feat reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h.01M7 12h6"/></svg></div>
+            <h3>An AI co-pilot in the room</h3>
+            <p>Our dashboard — our USP — talks to every participant in their own language and role, so everyone
+               works on the problem that actually matters to <em>them</em>.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Privacy by default</h3>
+            <p>Built around Swiss data expectations. We default to synthetic or redacted data, and can route to
+               Swiss-hosted or local models when sensitivity demands it.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
+            <h3>Multilingual by design</h3>
+            <p>DE, FR, IT and EN. We meet your team where they are — across regions and comfort levels — without
+               anyone getting lost in translation.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2Z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7Z"/></svg></div>
+            <h3>Micro-tools, not moonshots</h3>
+            <p>We start small and concrete. Small, real wins build the confidence — and the appetite — for the
+               bigger changes that come later.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg></div>
+            <h3>An experimentation mindset</h3>
+            <p>We're a lab, not a vendor of certainty. We teach your people <em>how to experiment</em> with AI —
+               a skill that outlasts any single tool or trend.</p>
+          </div>
+          <div class="feat reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div>
+            <h3>Real outcomes, every time</h3>
+            <p>Every workshop ends with an artefact — a tool, a prototype, or a decision. You can show your boss
+               exactly what the day produced.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COACHES ================= -->
+    <section id="coaches">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">Meet your coaches</span>
+          <h2>Two builders who run the room — and build alongside you.</h2>
+          <p>You're not getting a slide-reader. You're getting practitioners who design, facilitate, and ship
+             real AI tools every week.</p>
+        </div>
+
+        <div class="coach-grid">
+          <!-- [EDIT] Coach 1 -->
+          <article class="coach reveal">
+            <div class="coach-top">
+              <div class="avatar" aria-hidden="true">V</div>
+              <div>
+                <h3>Vikas</h3>
+                <div class="role">AI Build Lead · Follow the Rabbit Studio</div>
+              </div>
+            </div>
+            <p class="bio">
+              <!-- [EDIT] Replace this with Vikas's real bio. Keep it concrete and credible. -->
+              Builds the AI stacks and agent tooling behind every workshop — the dashboard, the prototypes,
+              and the safe, repeatable workflows your team takes home. Focused on turning messy real-world
+              problems into small tools that actually ship.
+            </p>
+            <div class="chips">
+              <!-- [EDIT] Swap these for real, verifiable credentials / focus areas -->
+              <span>AI tooling &amp; agents</span>
+              <span>Rapid prototyping</span>
+              <span>Workflow automation</span>
+              <span>[EDIT: add credential]</span>
+            </div>
+            <p class="edit">↳ [EDIT] Add a photo, a one-line credibility highlight, and any links (LinkedIn / portfolio).</p>
+          </article>
+
+          <!-- [EDIT] Coach 2 -->
+          <article class="coach reveal">
+            <div class="coach-top">
+              <div class="avatar" aria-hidden="true">M</div>
+              <div>
+                <h3>Maurus</h3>
+                <div class="role">Workshop &amp; Facilitation Lead · Follow the Rabbit Studio</div>
+              </div>
+            </div>
+            <p class="bio">
+              <!-- [EDIT] Replace this with Maurus's real bio. Keep it concrete and credible. -->
+              Designs and facilitates the room — keeping a mixed group of roles and comfort levels aligned,
+              engaged, and moving from vague AI interest to a clear, defensible next step. Makes sure everyone
+              leaves with something they understand and can use.
+            </p>
+            <div class="chips">
+              <!-- [EDIT] Swap these for real, verifiable credentials / focus areas -->
+              <span>Workshop facilitation</span>
+              <span>Discovery &amp; ideation</span>
+              <span>Swiss SME context</span>
+              <span>[EDIT: add credential]</span>
+            </div>
+            <p class="edit">↳ [EDIT] Add a photo, a one-line credibility highlight, and any links (LinkedIn / portfolio).</p>
+          </article>
+        </div>
+        <p class="coach-note">Working in DE · FR · IT · EN — based in Switzerland.</p>
+      </div>
+    </section>
+
+    <!-- ================= INDIVIDUALS BAND ================= -->
+    <section>
+      <div class="wrap">
+        <div class="indiv reveal">
+          <div class="txt">
+            <span class="kicker">Not a company?</span>
+            <h3>Learning tracks for individuals are coming.</h3>
+            <p>If you come with intent — you want to <em>build</em> — we're putting together guided tracks for
+               individuals too: content creation, “vibe coding”, and more, so you can kickstart your own AI
+               journey at your own pace.</p>
+            <div class="tags">
+              <span>Content creation</span><span>Vibe coding</span><span>Design with AI</span><span>Self-paced + live workshop</span>
+            </div>
+          </div>
+          <a class="btn btn-accent" href="#contact">Get early access</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="kicker">Questions, answered</span>
+          <h2>The things teams ask us first.</h2>
+        </div>
+        <div class="faq-grid">
+          <div>
+            <details class="faq reveal" open>
+              <summary>Do we need any technical background? <span class="pm" aria-hidden="true">+</span></summary>
+              <p>No. You bring your work and your problems; we bring the AI. The whole point is to make this
+                 approachable for everyone in the room, whatever their role or age.</p>
+            </details>
+            <details class="faq reveal">
+              <summary>Is our company data safe? <span class="pm" aria-hidden="true">+</span></summary>
+              <p>Yes — privacy is a first-order design choice. We default to synthetic or redacted data, route
+                 sensitive work to Swiss-hosted or local models, and never mix one client's data with another's.</p>
+            </details>
+            <details class="faq reveal">
+              <summary>How many people can take part? <span class="pm" aria-hidden="true">+</span></summary>
+              <p>Workshops work best with a small, focused group — around 4–6 people in different roles — so
+                 everyone can work on their own problem rather than a generic example.</p>
+            </details>
+          </div>
+          <div>
+            <details class="faq reveal">
+              <summary>Which languages do you work in? <span class="pm" aria-hidden="true">+</span></summary>
+              <p>German, French, Italian and English. Our dashboard even adapts its prompts to each participant's
+                 preferred language, so nobody is held back by language.</p>
+            </details>
+            <details class="faq reveal">
+              <summary>What do we walk away with? <span class="pm" aria-hidden="true">+</span></summary>
+              <p>A real artefact — a working micro-tool, a prototype, or a prioritised plan — plus the hands-on
+                 skills to keep experimenting safely on your own.</p>
+            </details>
+            <details class="faq reveal">
+              <summary>Why don't you show prices? <span class="pm" aria-hidden="true">+</span></summary>
+              <p>Because scope, group size and goals vary too much for a sticker price. Every engagement starts
+                 with a short conversation, after which you get a clear, fixed quote — no surprises.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta-sec" id="contact">
+      <div class="wrap">
+        <div class="cta reveal">
+          <h2>Ready to find your first AI win?</h2>
+          <p>Start with a low-commitment discovery workshop. We'll map where AI fits in your world — and you
+             decide what happens next. There's very little to lose, and quite a lot to save.</p>
+          <div class="hero-actions">
+            <!-- [EDIT] Replace the email below with your real contact address -->
+            <a class="btn btn-accent" href="mailto:hello@followtherabbit.studio?subject=Discovery%20workshop%20enquiry">Book a discovery workshop</a>
+            <a class="btn btn-ghost-light" href="mailto:hello@followtherabbit.studio?subject=Question%20about%20your%20AI%20workshops">Ask us a question</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="#top" aria-label="Follow the Rabbit Studio">
+            <span class="logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11c-1.5-3-1.2-6 0-7 1 .8 1.6 2.3 1.7 4"/>
+                <path d="M15 11c1.5-3 1.2-6 0-7-1 .8-1.6 2.3-1.7 4"/>
+                <path d="M7.5 12.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4c0 3-2 6-4.5 6s-4.5-3-4.5-6Z"/>
+                <circle cx="10.5" cy="13" r=".6" fill="currentColor"/><circle cx="13.5" cy="13" r=".6" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>Follow the Rabbit<small>Studio · AI Lab</small></span>
+          </a>
+          <p class="foot-blurb">Hands-on AI experimentation workshops for Swiss teams and individuals. Curiosity in, working tools out.</p>
+        </div>
+        <div class="foot-links">
+          <div class="foot-col">
+            <h4>Workshops</h4>
+            <a href="#tiers">Discovery Workshop</a>
+            <a href="#tiers">Implementation Workshop</a>
+            <a href="#tiers">Executive AI Briefing</a>
+            <a href="#tiers">Rapid Prototype War Room</a>
+          </div>
+          <div class="foot-col">
+            <h4>Studio</h4>
+            <a href="#approach">Our approach</a>
+            <a href="#why">Why us</a>
+            <a href="#coaches">The coaches</a>
+            <a href="#contact">Get in touch</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span id="year">2026</span> Follow the Rabbit Studio. All rights reserved.</span>
+        <span class="swiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ff4d4d" aria-hidden="true"><rect width="24" height="24" rx="3"/><rect x="10" y="5" width="4" height="14" fill="#fff"/><rect x="5" y="10" width="14" height="4" fill="#fff"/></svg> Made with care in <b>Switzerland</b></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Header shadow on scroll
+    const header = document.getElementById('top');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Mobile menu
+    const menuBtn = document.querySelector('.menu-btn');
+    menuBtn.addEventListener('click', () => {
+      const open = header.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a =>
+      a.addEventListener('click', () => {
+        header.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      })
+    );
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = Math.min(i % 3, 2) * 80 + 'ms';
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
